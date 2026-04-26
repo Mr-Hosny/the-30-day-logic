@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="A3.png">
+<title>The 30-Day Logic — WealthyEmail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #B8902E;
+  --gold-soft: #FDF6E7;
+  --gold-mid: #D4A843;
+  --ink: #0a0c10;
+  --ink2: #2a2d35;
+  --muted: #6c7280;
+  --rule: #E5E5E5;
+  --bg: #FAFAF8;
+  --white: #FFFFFF;
+  --green: #2c9b5e;
+  --green-bg: #EAFAF1;
+  --red: #C0392B;
+  --red-bg: #FDECEA;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Playfair Display', serif;
+  --sans: 'Lato', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Nav ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 56px;
+  background: rgba(10,12,16,0.97); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(184,144,46,0.2);
+}
+.nav-logo { font-family: var(--mono); font-size: 13px; font-weight: 500; color: white; letter-spacing: 0.05em; }
+.nav-logo span { color: var(--gold); }
+.nav-cta { background: var(--gold); color: var(--ink); font-family: var(--sans); font-size: 12px; font-weight: 700; padding: 8px 18px; border: none; cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.2s; text-decoration: none; white-space: nowrap; }
+.nav-cta:hover { background: var(--gold-mid); }
+
+/* ── Ticker ── */
+.ticker-wrap { background: var(--ink); overflow: hidden; padding: 9px 0; margin-top: 56px; border-bottom: 1px solid rgba(184,144,46,0.25); }
+.ticker-inner { display: flex; width: max-content; animation: ticker 32s linear infinite; }
+.ticker-item { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.5); padding: 0 44px; letter-spacing: 0.08em; white-space: nowrap; }
+.ticker-item::before { content: '◆'; margin-right: 16px; color: var(--gold); opacity: 0.7; }
+
+/* ── Hero ── */
+.hero {
+  min-height: 88vh; display: flex; align-items: center;
+  padding: 80px 40px 60px; background: var(--ink);
+  position: relative; overflow: hidden; border-bottom: 3px solid var(--gold);
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(184,144,46,0.04) 79px, rgba(184,144,46,0.04) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(184,144,46,0.04) 79px, rgba(184,144,46,0.04) 80px);
+  pointer-events: none;
+}
+.hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 380px; gap: 80px; align-items: center; width: 100%; position: relative; }
+.hero-eyebrow { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 20px; animation: fadeUp 0.5s ease both; }
+.hero h1 { font-family: var(--serif); font-size: clamp(30px,4.5vw,58px); font-weight: 900; line-height: 1.1; color: white; margin-bottom: 24px; animation: fadeUp 0.6s ease 0.1s both; }
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-sub { font-size: clamp(15px,2vw,17px); color: rgba(255,255,255,0.6); line-height: 1.75; max-width: 520px; margin-bottom: 36px; font-weight: 300; animation: fadeUp 0.6s ease 0.2s both; border-left: 3px solid var(--gold); padding-left: 20px; }
+.hero-stats { display: flex; gap: 28px; flex-wrap: wrap; animation: fadeUp 0.6s ease 0.3s both; }
+.hstat .n { font-family: var(--serif); font-size: clamp(22px,3vw,30px); font-weight: 700; color: var(--gold); }
+.hstat .l { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; line-height: 1.4; }
+
+/* ── Hero card ── */
+.hero-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(184,144,46,0.3); padding: 28px 24px; animation: fadeUp 0.7s ease 0.25s both; }
+.hero-card-label { font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+.hero-card-label::after { content: ''; flex: 1; height: 1px; background: rgba(184,144,46,0.2); }
+.hero-card-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(192,57,43,0.12); border: 1px solid rgba(192,57,43,0.25); padding: 28px 20px; margin-bottom: 20px; text-align: center; }
+.hero-card-stat .big-n { font-family: var(--serif); font-size: 56px; font-weight: 900; color: var(--gold); line-height: 1; }
+.hero-card-stat .big-l { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.5; }
+.hero-card-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.hero-card-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: rgba(255,255,255,0.03); border: 0.5px solid rgba(255,255,255,0.06); font-size: 13px; color: rgba(255,255,255,0.65); }
+.hero-card-item::before { content: '→'; color: var(--gold); font-family: var(--mono); font-size: 11px; flex-shrink: 0; }
+.cta-btn-gold { display: block; width: 100%; background: var(--gold); color: var(--ink); font-family: var(--sans); font-size: 13px; font-weight: 700; padding: 13px; text-align: center; border: none; cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.2s; text-decoration: none; margin-top: 4px; }
+.cta-btn-gold:hover { background: var(--gold-mid); }
+.cta-note { font-family: var(--mono); font-size: 10px; color: rgba(255,255,255,0.3); text-align: center; margin-top: 8px; letter-spacing: 0.06em; }
+
+/* ── Section base ── */
+.section { padding: 100px 40px; }
+.section-inner { max-width: 1000px; margin: 0 auto; }
+.section-label { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+.section-h { font-family: var(--serif); font-size: clamp(24px,4vw,44px); font-weight: 700; line-height: 1.15; color: var(--ink); margin-bottom: 20px; }
+.section-h em { font-style: italic; color: var(--gold); }
+
+/* ── Mental shift ── */
+.mental-section { background: var(--white); border-bottom: 1px solid var(--rule); }
+.big-zero { background: var(--ink); padding: 48px 32px; text-align: center; margin: 40px 0; }
+.big-zero .n { font-family: var(--serif); font-size: clamp(56px,10vw,80px); font-weight: 900; color: var(--gold); line-height: 1; display: block; }
+.big-zero .l { font-size: clamp(13px,2vw,16px); color: rgba(255,255,255,0.5); margin-top: 12px; font-weight: 300; }
+.logic-box { background: var(--bg); border-left: 3px solid var(--gold); padding: 24px 28px; margin: 28px 0; }
+.logic-box strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 10px; }
+.logic-box p, .logic-box ul { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.logic-box ul { padding-left: 16px; margin-top: 8px; }
+.logic-box ul li { margin-bottom: 4px; }
+
+/* ── Pillars ── */
+.pillar-section { border-bottom: 1px solid var(--rule); }
+.pillar-section.alt { background: var(--white); }
+.comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 32px 0; }
+.comp-card { padding: 28px 24px; }
+.comp-card.old { background: var(--red-bg); }
+.comp-card.new { background: var(--green-bg); }
+.comp-badge { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.comp-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.comp-card.old .comp-badge { color: #922B21; }
+.comp-card.old .comp-badge::before { background: var(--red); }
+.comp-card.new .comp-badge { color: #1a6b42; }
+.comp-card.new .comp-badge::before { background: var(--green); }
+.comp-card p { font-size: 14px; line-height: 1.7; color: var(--ink2); }
+.comp-card em { color: var(--muted); font-size: 13px; display: block; margin-top: 6px; }
+.comp-card strong { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+
+.copy-example { background: var(--ink); padding: 24px 28px; margin: 24px 0; border-left: 3px solid var(--gold); }
+.copy-example-label { font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
+.copy-example p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.7; font-style: italic; }
+.copy-example strong { color: rgba(255,255,255,0.9); font-style: normal; }
+
+.data-stat { display: flex; align-items: baseline; gap: 10px; margin: 16px 0; }
+.data-n { font-family: var(--serif); font-size: 44px; font-weight: 900; color: var(--gold); line-height: 1; }
+.data-l { font-size: 15px; color: var(--ink2); font-weight: 400; }
+
+.result-block { background: var(--ink); padding: 32px; text-align: center; margin: 28px 0; }
+.result-block .rn { font-family: var(--serif); font-size: clamp(44px,8vw,64px); font-weight: 900; color: var(--gold); line-height: 1; }
+.result-block .rl { font-size: 15px; color: rgba(255,255,255,0.5); margin-top: 10px; }
+
+.takeaway { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.1em; border-top: 0.5px solid var(--rule); padding-top: 16px; margin-top: 24px; text-transform: uppercase; }
+
+/* ── Roadmap ── */
+.roadmap-section { background: var(--white); border-bottom: 1px solid var(--rule); }
+.roadmap-table { width: 100%; border-collapse: collapse; margin-top: 40px; }
+.roadmap-table thead tr { background: var(--ink); }
+.roadmap-table th { padding: 16px 18px; text-align: center; font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.roadmap-table th:first-child, .roadmap-table th { color: var(--gold); }
+.roadmap-table tbody tr:nth-child(odd) { background: var(--bg); }
+.roadmap-table tbody tr:nth-child(even) { background: var(--white); }
+.roadmap-table td { padding: 20px 18px; font-size: 13px; color: var(--muted); border-bottom: 0.5px solid var(--rule); text-align: center; vertical-align: top; line-height: 1.6; }
+.roadmap-table .day-label { font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--gold); display: block; margin-bottom: 6px; }
+.roadmap-table .day-title { font-weight: 700; color: var(--ink); display: block; margin-bottom: 4px; font-size: 13px; }
+.golden-rule { background: var(--ink); border-left: 3px solid var(--gold); padding: 28px 32px; margin-top: 36px; }
+.golden-rule-label { font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
+.golden-rule p { font-family: var(--serif); font-size: 17px; font-style: italic; color: white; line-height: 1.6; }
+.golden-rule em { color: var(--gold); font-style: normal; }
+
+/* ── Reality check / Final CTA ── */
+.final { padding: 120px 40px; background: var(--ink); text-align: center; position: relative; overflow: hidden; }
+.final::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(184,144,46,0.03) 79px, rgba(184,144,46,0.03) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(184,144,46,0.03) 79px, rgba(184,144,46,0.03) 80px);
+  pointer-events: none;
+}
+.final-inner { position: relative; max-width: 680px; margin: 0 auto; }
+.final-eyebrow { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px; }
+.final h2 { font-family: var(--serif); font-size: clamp(26px,5vw,52px); font-weight: 900; color: white; line-height: 1.1; margin-bottom: 16px; }
+.final h2 em { font-style: italic; color: var(--gold); }
+.final-sub { font-size: clamp(14px,2vw,18px); color: rgba(255,255,255,0.5); margin-bottom: 48px; font-weight: 300; line-height: 1.7; }
+.final-card { border: 1px solid rgba(184,144,46,0.25); padding: 40px 36px; margin-bottom: 40px; text-align: left; }
+.final-card h3 { font-family: var(--serif); font-size: 22px; font-weight: 700; color: white; margin-bottom: 12px; font-style: italic; }
+.final-card p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 20px; }
+.final-card .divider { border: none; border-top: 0.5px solid rgba(255,255,255,0.1); margin: 20px 0; }
+.final-card .hook { font-size: 15px; color: white; font-weight: 500; margin-bottom: 20px; }
+.final-btn { display: block; width: 100%; background: var(--gold); color: var(--ink); font-family: var(--sans); font-size: 14px; font-weight: 700; padding: 16px; text-align: center; border: none; cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.2s; text-decoration: none; }
+.final-btn:hover { background: var(--gold-mid); }
+.signature { text-align: center; }
+.signature p { font-size: 14px; color: rgba(255,255,255,0.4); }
+.signature .name { font-family: var(--serif); font-size: 24px; font-weight: 700; color: white; margin: 8px 0 4px; font-style: italic; }
+.signature .title { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; }
+
+/* ── Footer ── */
+footer { padding: 24px 40px; background: var(--ink); border-top: 1px solid rgba(184,144,46,0.15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.foot-logo { font-family: var(--mono); font-size: 12px; color: rgba(255,255,255,0.4); }
+.foot-logo span { color: var(--gold); }
+.foot-links { font-size: 12px; color: rgba(255,255,255,0.3); display: flex; gap: 20px; flex-wrap: wrap; }
+.foot-links a { color: rgba(255,255,255,0.3); text-decoration: none; }
+.foot-links a:hover { color: var(--gold); }
+
+/* ════════════════════════════════════
+   RESPONSIVE — TABLET (max 900px)
+════════════════════════════════════ */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .hero { padding: 72px 24px 48px; min-height: auto; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero h1 { font-size: clamp(28px,6vw,44px); }
+  .hero-sub { max-width: 100%; }
+  .section { padding: 72px 24px; }
+  .comparison-grid { grid-template-columns: 1fr 1fr; }
+  .roadmap-table th, .roadmap-table td { padding: 14px 12px; }
+  .final { padding: 80px 24px; }
+  .final-card { padding: 32px 28px; }
+  footer { padding: 20px 24px; }
+}
+
+/* ════════════════════════════════════
+   RESPONSIVE — MOBILE (max 600px)
+════════════════════════════════════ */
+@media (max-width: 600px) {
+  nav { padding: 0 16px; height: 52px; }
+  .nav-logo { font-size: 12px; }
+  .nav-cta { font-size: 11px; padding: 7px 12px; }
+  .ticker-wrap { margin-top: 52px; }
+
+  .hero { padding: 64px 16px 40px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+  .hero h1 { font-size: clamp(26px,8vw,38px); }
+  .hero-sub { font-size: 15px; margin-bottom: 24px; }
+  .hero-stats { gap: 20px; }
+  .hstat .n { font-size: 22px; }
+
+  .hero-card { padding: 20px 16px; }
+  .hero-card-stat .big-n { font-size: 44px; }
+  .cta-btn-gold { font-size: 13px; padding: 12px; }
+
+  .section { padding: 56px 16px; }
+  .section-h { font-size: clamp(22px,6vw,32px); }
+
+  .big-zero { padding: 36px 20px; }
+
+  .logic-box { padding: 20px; }
+
+  .comparison-grid { grid-template-columns: 1fr; }
+  .comp-card { padding: 22px 18px; }
+
+  .copy-example { padding: 20px; }
+
+  .data-n { font-size: 36px; }
+
+  .result-block { padding: 24px 20px; }
+
+  /* Roadmap table — stack on mobile */
+  .roadmap-table thead { display: none; }
+  .roadmap-table tbody { display: flex; flex-direction: column; gap: 1px; background: var(--rule); }
+  .roadmap-table tr { display: grid; grid-template-columns: 1fr; background: var(--bg); padding: 0; }
+  .roadmap-table td { border: none; border-bottom: 0.5px solid var(--rule); text-align: left; padding: 16px; }
+  .roadmap-table td::before { content: attr(data-label); font-family: var(--mono); font-size: 9px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; display: block; margin-bottom: 6px; }
+
+  .golden-rule { padding: 22px 20px; }
+  .golden-rule p { font-size: 15px; }
+
+  .final { padding: 64px 16px; }
+  .final h2 { font-size: clamp(24px,7vw,38px); }
+  .final-sub { font-size: 14px; margin-bottom: 32px; }
+  .final-card { padding: 24px 20px; }
+  .final-card h3 { font-size: 18px; }
+  .final-btn { font-size: 13px; padding: 15px; }
+
+  footer { padding: 20px 16px; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .foot-links { gap: 14px; }
+  .foot-links a { font-size: 11px; }
+}
+
+/* ════════════════════════════════════
+   RESPONSIVE — SMALL MOBILE (max 380px)
+════════════════════════════════════ */
+@media (max-width: 380px) {
+  .hero h1 { font-size: 24px; }
+  .hero-stats { flex-direction: column; gap: 16px; }
+  .nav-cta { display: none; }
+  .hero-card-stat .big-n { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">wealthy<span>email</span>.com</div>
+  <a href="https://wa.me/212687287799?text=Hi%20Mostafa%2C%20I%27d%20like%20to%20book%20a%20strategy%20call%20for%20my%20brand."  class="nav-cta">Book 15-min audit</a>
+</nav>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">The 30-Day Logic</span>
+    <span class="ticker-item">Turning "Buy" into "Buy Again"</span>
+    <span class="ticker-item">Post-purchase flows that compound revenue</span>
+    <span class="ticker-item">Education · Cross-sell · Retention · LTV</span>
+    <span class="ticker-item">Lifecycle strategy for DTC · wealthyemail.com</span>
+    <span class="ticker-item">The 30-Day Logic</span>
+    <span class="ticker-item">Turning "Buy" into "Buy Again"</span>
+    <span class="ticker-item">Post-purchase flows that compound revenue</span>
+    <span class="ticker-item">Education · Cross-sell · Retention · LTV</span>
+    <span class="ticker-item">Lifecycle strategy for DTC · wealthyemail.com</span>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">WealthyEmail · Confidential Strategy</div>
+      <h1>The 30-Day Logic:<br>Turning <em>"Buy"</em><br>into <em>"Again."</em></h1>
+      <p class="hero-sub">Why your post-purchase flows are bleeding revenue — and the three exact fixes to plug the leaks.</p>
+      <div class="hero-stats">
+        <div class="hstat"><div class="n">3</div><div class="l">pillars that drive<br>repeat purchase</div></div>
+        <div class="hstat"><div class="n">25%+</div><div class="l">LTV lift in first<br>90 days</div></div>
+        <div class="hstat"><div class="n">30</div><div class="l">days to prove<br>you're not a one-off</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">What this strategy covers</div>
+      <div class="hero-card-stat">
+        <span class="big-n">$0</span>
+        <span class="big-l">Average spent on post-purchase<br>vs. $10,000+ on acquisition</span>
+      </div>
+      <div class="hero-card-items">
+        <div class="hero-card-item">Pillar 1 — Product Education Bridge</div>
+        <div class="hero-card-item">Pillar 2 — Segmented Cross-Sell Timing</div>
+        <div class="hero-card-item">Pillar 3 — Second Purchase Accelerator</div>
+        <div class="hero-card-item">The 30-Day Visual Roadmap</div>
+      </div>
+      <a href="https://wa.me/212687287799?text=Hi%20Mostafa%2C%20I%27d%20like%20to%20book%20a%20strategy%20call%20for%20my%20brand." class="cta-btn-gold" id="audit">Book 15-min audit — WhatsApp →</a>
+      <div class="cta-note">No pitch · Just a second pair of eyes · Free</div>
+    </div>
+  </div>
+</section>
+
+<!-- The Mental Shift -->
+<section class="section mental-section">
+  <div class="section-inner">
+    <div class="section-label reveal">The mental shift</div>
+    <h2 class="section-h reveal">You built a beautiful<br>"Thank You" page. Congrats.<br><em>It's not the finish line.</em></h2>
+    <p class="reveal" style="font-size:16px; color:var(--muted); font-weight:300; margin-bottom:8px;">In high-growth DTC, the thank you page is the starting blocks — not the tape.</p>
+    <div class="logic-box reveal">
+      <strong>The problem most brands miss:</strong>
+      <p>I reviewed 14 DTC accounts last month. 12 of them treated post-purchase as an afterthought.</p>
+      <ul>
+        <li>Flows were too short — 3 emails, then silence</li>
+        <li>Timing was generic — Day 2, Day 7, Day 14. No logic behind it</li>
+        <li>The ask was always "Buy again" before the product even arrived</li>
+      </ul>
+    </div>
+    <div class="big-zero reveal">
+      <span class="n">$0</span>
+      <div class="l">Average spent on post-purchase retention vs. $10,000+ on acquisition. That math is broken.</div>
+    </div>
+    <p class="reveal" style="font-size:15px; font-weight:700; color:var(--ink);">You don't need more traffic. You need a Lifecycle Logic that turns first-time buyers into repeat customers before the credit card statement closes.</p>
+  </div>
+</section>
+
+<!-- Pillar 1 -->
+<section class="section pillar-section">
+  <div class="section-inner">
+    <div class="section-label reveal">Pillar 01</div>
+    <h2 class="section-h reveal">The Product<br><em>Education Bridge</em></h2>
+    <div class="comparison-grid reveal">
+      <div class="comp-card old">
+        <div class="comp-badge">The old way</div>
+        <p>"Thanks for buying shoes. Here is 15% off another pair."</p>
+        <em>Sent 2 hours after purchase — product hasn't even arrived</em>
+      </div>
+      <div class="comp-card new">
+        <div class="comp-badge">The WealthyEmail way</div>
+        <strong>Trigger: 24 hours after delivery scan</strong>
+        <p>"How to get the most out of [Product]" — video or 30-second checklist. Teach before you sell.</p>
+      </div>
+    </div>
+    <div class="copy-example reveal">
+      <div class="copy-example-label">Copy example</div>
+      <p><strong>Subject:</strong> Don't make this mistake with [Product]</p>
+      <p style="margin-top:8px;">Most people throw this away after 3 weeks. Here is how to make it last 6 months. (Link to care guide)</p>
+    </div>
+    <div class="data-stat reveal">
+      <span class="data-n">4×</span>
+      <span class="data-l">more likely to leave a positive review when educated first</span>
+    </div>
+    <div class="data-stat reveal">
+      <span class="data-n">2×</span>
+      <span class="data-l">more likely to repurchase within 30 days</span>
+    </div>
+    <div class="takeaway reveal">Takeaway: Teach first. Sell second.</div>
+  </div>
+</section>
+
+<!-- Pillar 2 -->
+<section class="section pillar-section alt">
+  <div class="section-inner">
+    <div class="section-label reveal">Pillar 02</div>
+    <h2 class="section-h reveal">Segmented<br><em>Cross-Sell Timing</em></h2>
+    <div class="comparison-grid reveal">
+      <div class="comp-card old">
+        <div class="comp-badge">The old way</div>
+        <p>"Time to refill!"</p>
+        <em>Sent 5 days after a 30-day supply. The bottle is still full.</em>
+      </div>
+      <div class="comp-card new">
+        <div class="comp-badge">The WealthyEmail way</div>
+        <strong>Trigger: Aligned with consumption rate</strong>
+        <p>30-day supply → send Day 21. 90-day supply → send Day 75. Know the product. Know the timing.</p>
+      </div>
+    </div>
+    <div class="copy-example reveal">
+      <div class="copy-example-label">Copy example</div>
+      <p><strong>Subject:</strong> Running low? (We thought ahead)</p>
+      <p style="margin-top:8px;">You have about 9 days left of [Product]. Click here to lock in your refill before we run out of stock.</p>
+    </div>
+    <div class="result-block reveal">
+      <div class="rn">30%</div>
+      <div class="rl">Higher conversion rate on Day 21 vs. Day 7 — context is everything</div>
+    </div>
+    <div class="logic-box reveal" style="margin-bottom:0;">
+      <strong>The logic:</strong>
+      <ul>
+        <li>Pitching too early = Annoying (spam)</li>
+        <li>Pitching too late = Lost sale to Amazon or a competitor</li>
+        <li>Pitching at the right moment = Revenue that looks like magic</li>
+      </ul>
+    </div>
+    <div class="takeaway reveal">Takeaway: Don't guess the date. Know the product.</div>
+  </div>
+</section>
+
+<!-- Pillar 3 -->
+<section class="section pillar-section">
+  <div class="section-inner">
+    <div class="section-label reveal">Pillar 03</div>
+    <h2 class="section-h reveal">The Second Purchase<br><em>Accelerator</em></h2>
+    <div class="comparison-grid reveal">
+      <div class="comp-card old">
+        <div class="comp-badge">The old way</div>
+        <p>"Shop our entire catalog."</p>
+        <em>Choice paralysis = lost sale. Too many options = no decision.</em>
+      </div>
+      <div class="comp-card new">
+        <div class="comp-badge">The WealthyEmail way</div>
+        <strong>Trigger: 14 days post-purchase (Item X buyers only)</strong>
+        <p>Direct them to the exact "Item Y" that data shows they buy next. One path. One offer.</p>
+      </div>
+    </div>
+    <div class="copy-example reveal">
+      <div class="copy-example-label">Copy example</div>
+      <p><strong>Subject:</strong> You liked the Serum. Here is the moisturizer (VIP price).</p>
+      <p style="margin-top:8px;">90% of customers who buy the Vitamin C Serum grab the Hyaluronic Moisturizer within 2 weeks. Here is $5 off to grab yours.</p>
+    </div>
+    <div class="result-block reveal">
+      <div class="rn">25%+</div>
+      <div class="rl">Lifetime Value (LTV) lift in the first 90 days</div>
+    </div>
+    <div class="takeaway reveal">Takeaway: Remove the friction. Tell them exactly what to buy next.</div>
+  </div>
+</section>
+
+<!-- 30-Day Roadmap -->
+<section class="section roadmap-section">
+  <div class="section-inner">
+    <div class="section-label reveal">The visual roadmap</div>
+    <h2 class="section-h reveal">The 30-Day<br><em>Logic Flow</em></h2>
+    <table class="roadmap-table reveal">
+      <thead>
+        <tr>
+          <th>Day 1</th>
+          <th>Day 3</th>
+          <th>Day 14</th>
+          <th>Day 21</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Day 1">
+            <span class="day-label">Day 1</span>
+            <span class="day-title">Order Confirmation</span>
+            Set expectation. Reduce anxiety. Make the buyer feel good about their decision.
+          </td>
+          <td data-label="Day 3">
+            <span class="day-label">Day 3</span>
+            <span class="day-title">Education Bridge</span>
+            Video or checklist. Build trust before any sales ask.
+          </td>
+          <td data-label="Day 14">
+            <span class="day-label">Day 14</span>
+            <span class="day-title">The Accelerator</span>
+            "Item Y" offer. Narrow the path. One product, one CTA.
+          </td>
+          <td data-label="Day 21">
+            <span class="day-label">Day 21</span>
+            <span class="day-title">Cross-Sell / Refill</span>
+            Consumption-timed trigger. Concierge timing. Right ask at the right moment.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="golden-rule reveal">
+      <div class="golden-rule-label">The Golden Rule</div>
+      <p>You have 30 days to prove you aren't a one-night stand. Every email either <em>educates</em>, <em>saves time</em>, or <em>predicts a need</em>. Everything else is noise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final">
+  <div class="final-inner">
+    <div class="final-eyebrow">The reality check</div>
+    <h2>Most brands spend $10k<br>on ads to get a customer —<br>and <em>$0 on email</em> to keep them.</h2>
+    <p class="final-sub">That math is broken. Every day without lifecycle logic is revenue you can't get back.</p>
+    <div class="final-card">
+      <h3>How WealthyEmail fixes it</h3>
+      <p>We don't write pretty newsletters. We build lifecycle logic that automates revenue — post-purchase flows, cross-sell timing, and retention systems that compound month over month.</p>
+      <hr class="divider">
+      <p class="hook">Want to see the quick wins for your specific brand? I'll analyze your current flow and show you exactly where the leaks are.</p>
+      <a href="https://wa.me/212687287799?text=Hi%20Mostafa%2C%20I%27d%20like%20to%20book%20a%20strategy%20call%20for%20my%20brand." class="final-btn">Book your 15-min audit — WhatsApp →</a>
+    </div>
+    <div class="signature">
+      <p>Stay Wealthy,</p>
+      <div class="name">Mostafa</div>
+      <div class="title">Founder · WealthyEmail.com · lifecycle strategy for DTC</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">wealthy<span>email</span>.com · lifecycle strategy for DTC</div>
+  <div class="foot-links">
+    <a href="mailto:hello@wealthyemail.com">hello@wealthyemail.com</a>
+    <a href="https://wa.me/212687287799">+212 687 287799</a>
+    <a href="https://wealthyemail.com">wealthyemail.com</a>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 90);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
